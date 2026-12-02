@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>人工智能与大模型 · 入门指南</title>
+  <meta name="description" content="一页读懂人工智能与大语言模型：概念、发展历程、工作原理、主流模型、应用场景与未来展望。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 背景装饰 -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow glow-1" aria-hidden="true"></div>
+  <div class="bg-glow glow-2" aria-hidden="true"></div>
+
+  <!-- 导航 -->
+  <header class="nav" id="nav">
+    <a class="nav__logo" href="#top">
+      <span class="nav__dot"></span> AI<span class="nav__accent">·</span>LLM
+    </a>
+    <nav class="nav__links" aria-label="主导航">
+      <a href="#what">什么是 AI</a>
+      <a href="#history">发展历程</a>
+      <a href="#how">工作原理</a>
+      <a href="#models">主流模型</a>
+      <a href="#apps">应用场景</a>
+      <a href="#future">未来展望</a>
+    </nav>
+    <button class="nav__toggle" id="navToggle" aria-label="切换菜单" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero__inner">
+        <p class="hero__eyebrow">从机器学习到大语言模型</p>
+        <h1 class="hero__title">
+          理解<span class="grad">人工智能</span><br />
+          与<span class="grad">大模型</span>的世界
+        </h1>
+        <p class="hero__lead">
+          人工智能正在重塑我们获取信息、创作内容与解决问题的方式。
+          而大语言模型，正是这场变革中最耀眼的引擎。
+          用一页时间，读懂它的来龙去脉。
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#what">开始阅读</a>
+          <a class="btn btn--ghost" href="#how">看看原理</a>
+        </div>
+        <div class="hero__stats">
+          <div class="stat">
+            <span class="stat__num" data-count="1956">0</span>
+            <span class="stat__label">AI 概念诞生</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num" data-count="2017">0</span>
+            <span class="stat__label">Transformer 问世</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num" data-count="100" data-suffix="B+">0</span>
+            <span class="stat__label">模型参数规模</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero__orb" aria-hidden="true">
+        <div class="orb-ring ring-1"></div>
+        <div class="orb-ring ring-2"></div>
+        <div class="orb-ring ring-3"></div>
+        <div class="orb-core">AI</div>
+      </div>
+    </section>
+
+    <!-- 什么是 AI -->
+    <section class="section" id="what">
+      <div class="section__head reveal">
+        <span class="section__tag">01 · 概念</span>
+        <h2 class="section__title">什么是人工智能？</h2>
+        <p class="section__desc">
+          人工智能（Artificial Intelligence, AI）是让机器模拟、延伸和扩展人类智能的科学与技术。
+          它不是一个单一程序，而是一整套方法与系统的集合。
+        </p>
+      </div>
+
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card__icon">🧠</div>
+          <h3>机器学习</h3>
+          <p>不靠硬编码规则，而是让计算机从数据中自动发现规律。监督学习、无监督学习、强化学习构成了它的三大范式。</p>
+        </article>
+        <article class="card reveal">
+          <div class="card__icon">🕸️</div>
+          <h3>深度学习</h3>
+          <p>以多层神经网络为核心，通过大量参数与反向传播自动提取特征，在图像、语音、语言等领域取得突破。</p>
+        </article>
+        <article class="card reveal">
+          <div class="card__icon">💬</div>
+          <h3>大语言模型</h3>
+          <p>基于海量文本训练的深度神经网络，能够理解与生成自然语言，是当前生成式 AI 的核心代表。</p>
+        </article>
+        <article class="card reveal">
+          <div class="card__icon">🎯</div>
+          <h3>生成式 AI</h3>
+          <p>不止于分类与预测，更能创造全新的文本、图像、音频与代码，把 AI 从"判别"推向"创造"。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 发展历程 -->
+    <section class="section" id="history">
+      <div class="section__head reveal">
+        <span class="section__tag">02 · 时间线</span>
+        <h2 class="section__title">从图灵测试到通用大模型</h2>
+        <p class="section__desc">人工智能并非一夜爆发，而是几十年理论积累与算力跃迁的结果。</p>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <span class="tl-year">1950</span>
+          <div class="tl-body">
+            <h3>图灵测试</h3>
+            <p>艾伦·图灵提出"机器能思考吗"的著名问题，为人工智能埋下第一颗种子。</p>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <span class="tl-year">1956</span>
+          <div class="tl-body">
+            <h3>达特茅斯会议</h3>
+            <p>"人工智能"一词正式确立，标志着一门新学科的诞生。</p>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <span class="tl-year">1997</span>
+          <div class="tl-body">
+            <h3>深蓝战胜棋王</h3>
+            <p>IBM 深蓝击败国际象棋世界冠军卡斯帕罗夫，机器智能首次震撼公众。</p>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <span class="tl-year">2012</span>
+          <div class="tl-body">
+            <h3>深度学习爆发</h3>
+            <p>AlexNet 在 ImageNet 竞赛中大幅领先，深度神经网络重回舞台中央。</p>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <span class="tl-year">2017</span>
+          <div class="tl-body">
+            <h3>Transformer 架构</h3>
+            <p>Google 提出《Attention Is All You Need》，自注意力机制成为大模型的地基。</p>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <span class="tl-year">2022</span>
+          <div class="tl-body">
+            <h3>对话式 AI 普及</h3>
+            <p>ChatGPT 发布，生成式 AI 走进大众视野，掀起全球应用浪潮。</p>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <span class="tl-year">今天</span>
+          <div class="tl-body">
+            <h3>多模态与智能体</h3>
+            <p>模型开始同时理解文字、图像与语音，并能调用工具、自主完成复杂任务。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 工作原理 -->
+    <section class="section" id="how">
+      <div class="section__head reveal">
+        <span class="section__tag">03 · 原理</span>
+        <h2 class="section__title">大模型是如何"思考"的？</h2>
+        <p class="section__desc">
+          大语言模型的本质，是在海量文本中学习"下一个词"的概率分布。
+          看似简单，却涌现出推理、总结与创作等能力。
+        </p>
+      </div>
+
+      <div class="flow">
+        <div class="flow__step reveal">
+          <span class="flow__num">1</span>
+          <h3>海量预训练</h3>
+          <p>用万亿级词元的语料训练，让模型掌握语言的统计规律与世界知识。</p>
+        </div>
+        <div class="flow__arrow" aria-hidden="true">→</div>
+        <div class="flow__step reveal">
+          <span class="flow__num">2</span>
+          <h3>指令微调</h3>
+          <p>通过高质量问答数据，把"会续写"的模型调教成"听得懂指令"的助手。</p>
+        </div>
+        <div class="flow__arrow" aria-hidden="true">→</div>
+        <div class="flow__step reveal">
+          <span class="flow__num">3</span>
+          <h3>人类偏好对齐</h3>
+          <p>借助人类反馈（RLHF 等）让输出更有用、更诚实、更安全。</p>
+        </div>
+        <div class="flow__arrow" aria-hidden="true">→</div>
+        <div class="flow__step reveal">
+          <span class="flow__num">4</span>
+          <h3>推理生成</h3>
+          <p>根据你的输入逐个预测下一个词元，组合成连贯的回答。</p>
+        </div>
+      </div>
+
+      <div class="concept-grid">
+        <div class="concept reveal">
+          <h4>Token 词元</h4>
+          <p>模型处理文本的基本单位。一段文字会被切分为若干词元，再转换为向量。</p>
+        </div>
+        <div class="concept reveal">
+          <h4>自注意力 Attention</h4>
+          <p>让模型在处理每个词时，动态关注上下文中其他相关词，理解长距离依赖。</p>
+        </div>
+        <div class="concept reveal">
+          <h4>参数 Parameters</h4>
+          <p>模型内部的"知识权重"。参数越多，容量越大，但训练与推理成本也越高。</p>
+        </div>
+        <div class="concept reveal">
+          <h4>上下文窗口</h4>
+          <p>模型一次能"记住"的文本长度，决定了它能处理多长的对话或文档。</p>
+        </div>
+        <div class="concept reveal">
+          <h4>幻觉 Hallucination</h4>
+          <p>模型可能生成看似合理却不符合事实的内容，是当前需要重点防范的问题。</p>
+        </div>
+        <div class="concept reveal">
+          <h4>RAG 检索增强</h4>
+          <p>让模型先检索外部知识再回答，显著提升准确性与时效性。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 主流模型 -->
+    <section class="section" id="models">
+      <div class="section__head reveal">
+        <span class="section__tag">04 · 生态</span>
+        <h2 class="section__title">主流大模型一览</h2>
+        <p class="section__desc">全球多家机构在不同路线上持续探索，形成了百花齐放的模型生态。</p>
+      </div>
+
+      <div class="models">
+        <article class="model reveal">
+          <h3>GPT 系列</h3>
+          <span class="model__org">OpenAI</span>
+          <p>以强大的通用对话与推理能力著称，推动了生成式 AI 的大众化。</p>
+          <div class="tags"><span>通用</span><span>多模态</span><span>工具调用</span></div>
+        </article>
+        <article class="model reveal">
+          <h3>Claude 系列</h3>
+          <span class="model__org">Anthropic</span>
+          <p>强调安全与长上下文理解，擅长长文档分析与严谨写作。</p>
+          <div class="tags"><span>长文本</span><span>安全对齐</span><span>编码</span></div>
+        </article>
+        <article class="model reveal">
+          <h3>Gemini 系列</h3>
+          <span class="model__org">Google DeepMind</span>
+          <p>原生多模态设计，可同时处理文本、图像、音频与视频。</p>
+          <div class="tags"><span>多模态</span><span>超长上下文</span></div>
+        </article>
+        <article class="model reveal">
+          <h3>Llama 系列</h3>
+          <span class="model__org">Meta</span>
+          <p>开源权重模型代表，催生了庞大的社区微调与应用生态。</p>
+          <div class="tags"><span>开源</span><span>可私有化</span></div>
+        </article>
+        <article class="model reveal">
+          <h3>DeepSeek 系列</h3>
+          <span class="model__org">DeepSeek</span>
+          <p>以高效训练与推理见长，在数学、代码等任务上表现亮眼。</p>
+          <div class="tags"><span>高效</span><span>代码</span><span>开源</span></div>
+        </article>
+        <article class="model reveal">
+          <h3>通义 / 文心 / 智谱</h3>
+          <span class="model__org">国内生态</span>
+          <p>国产大模型快速发展，在中文理解与本土场景中持续深耕。</p>
+          <div class="tags"><span>中文优化</span><span>产业落地</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 应用场景 -->
+    <section class="section" id="apps">
+      <div class="section__head reveal">
+        <span class="section__tag">05 · 应用</span>
+        <h2 class="section__title">AI 正在改变什么？</h2>
+        <p class="section__desc">从个人效率到产业升级，大模型正在渗透进几乎所有行业。</p>
+      </div>
+
+      <div class="apps">
+        <div class="app reveal"><span class="app__emoji">✍️</span><h3>内容创作</h3><p>写作、翻译、润色、脚本与营销文案，大幅提升创作效率。</p></div>
+        <div class="app reveal"><span class="app__emoji">💻</span><h3>编程开发</h3><p>代码补全、解释、重构与调试，成为开发者的智能搭档。</p></div>
+        <div class="app reveal"><span class="app__emoji">📚</span><h3>教育学习</h3><p>个性化辅导、知识问答与练习生成，让学习更贴合个人节奏。</p></div>
+        <div class="app reveal"><span class="app__emoji">🏥</span><h3>医疗健康</h3><p>辅助问诊、病历整理与文献分析，帮助医生提升效率。</p></div>
+        <div class="app reveal"><span class="app__emoji">🏭</span><h3>企业办公</h3><p>会议纪要、数据分析、客服机器人与流程自动化。</p></div>
+        <div class="app reveal"><span class="app__emoji">🎨</span><h3>视觉设计</h3><p>文生图、图像编辑与创意灵感，降低视觉创作门槛。</p></div>
+      </div>
+    </section>
+
+    <!-- 未来展望 -->
+    <section class="section" id="future">
+      <div class="section__head reveal">
+        <span class="section__tag">06 · 展望</span>
+        <h2 class="section__title">机遇与挑战并存</h2>
+        <p class="section__desc">技术越强大，越需要审慎地思考它带来的影响与边界。</p>
+      </div>
+
+      <div class="duo">
+        <div class="duo__col reveal">
+          <h3 class="duo__title duo__title--good">✦ 机遇</h3>
+          <ul class="list">
+            <li>显著提升生产力，释放人类创造力</li>
+            <li>降低专业门槛，让知识更普惠</li>
+            <li>推动科学研究与产业智能化</li>
+            <li>多模态与智能体带来全新交互方式</li>
+          </ul>
+        </div>
+        <div class="duo__col reveal">
+          <h3 class="duo__title duo__title--warn">⚠ 挑战</h3>
+          <ul class="list">
+            <li>幻觉与错误信息需要持续治理</li>
+            <li>数据隐私与版权问题亟待规范</li>
+            <li>算力消耗与能耗成本不容忽视</li>
+            <li>就业结构变化与伦理安全需要平衡</li>
+          </ul>
+        </div>
+      </div>
+
+      <blockquote class="quote reveal">
+        “人工智能真正的价值，不在于取代人类，而在于放大人类的能力。”
+      </blockquote>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>人工智能与大模型 · 入门指南</p>
+    <p class="footer__sub">静态网页示例 · 仅用于学习与展示</p>
+    <a class="footer__top" href="#top">回到顶部 ↑</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
