@@ -72,7 +72,8 @@
   function draw(a, b){
     const svg = el("svg", { viewBox:"0 0 240 150" });
     const baseLeft = a >= b;          // 较大数作为凑十的“基数”
-    const x1 = 40, xPlus = 70, x2 = 102, xEq = 134, ansX = 164;
+    // 算式整体右移，给“基数在右”的镜像布局留出左侧空间，避免分解框被裁切
+    const x1 = 60, xPlus = 90, x2 = 120, xEq = 150, ansX = 180;
     const eqY = 26, boxY = 52, boxH = 26, half = 13;
 
     // 顶部算式 a + b = □
@@ -82,9 +83,10 @@
     txt(svg, xEq, eqY, "=");
     rect(svg, ansX - half, eqY - half, boxH, boxH); // 答案框
 
-    const splitX = baseLeft ? x2 : x1;   // 被分解的数
+    const splitX = baseLeft ? x2 : x1;   // 被分解的数（框在它正下方）
     const baseX  = baseLeft ? x1 : x2;   // 基数
-    const spread = 26;                   // 两个分解框对称分布在被分解数下方
+    // 两个分解框对称分布在被分解数正下方：基数在左/在右互为镜像
+    const spread = 26;
     const lc = splitX - spread;
     const rc = splitX + spread;
 
