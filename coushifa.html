@@ -64,65 +64,54 @@
     parent.appendChild(el("line", { x1:x1, y1:y1, x2:x2, y2:y2,
       stroke:"#000", "stroke-width":1.6, "stroke-linecap":"round" }));
   }
-  function rect(parent, x, y, w, h){
+  function rect(parent, x, y, w, h, stroke){
     parent.appendChild(el("rect", { x:x, y:y, width:w, height:h,
-      fill:"none", stroke:"#000", "stroke-width":1.6 }));
+      fill:"#fff", stroke: stroke||"#000", "stroke-width":1.6 }));
   }
 
   function draw(a, b){
     const svg = el("svg", { viewBox:"0 0 240 150" });
-    const baseLeft = a >= b;          // 较大数作为凑十的“基数”
-    // 算式整体右移，给“基数在右”的镜像布局留出左侧空间，避免分解框被裁切
-    const x1 = 60, xPlus = 90, x2 = 120, xEq = 150, ansX = 180;
-    const eqY = 26, boxY = 52, boxH = 26, half = 13;
+    const baseLeft = a >= b;              // 较大数为凑十的基数
+    // 方程横向位置对称于 x=96，基数在左/在右互为镜像
+    const x1 = 64, xPlus = 96, x2 = 128, xEq = 160, ansX = 200;
+    const eqY = 26;
+    const boxW = 24, boxH = 24, half = 12;
+    const spread = half + 10;             // 方框中心到被分解数的距离
 
     // 顶部算式 a + b = □
-    txt(svg, x1, eqY, a);
-    txt(svg, xPlus, eqY, "+");
-    txt(svg, x2, eqY, b);
-    txt(svg, xEq, eqY, "=");
-    rect(svg, ansX - half, eqY - half, boxH, boxH); // 答案框
+    txt(svg, x1, eqY, a, 20);
+    txt(svg, xPlus, eqY, "+", 20);
+    txt(svg, x2, eqY, b, 20);
+    txt(svg, xEq, eqY, "=", 20);
+    rect(svg, ansX - half, eqY - half, boxW, boxH, "#999"); // 答案框（灰色）
 
-    const splitX = baseLeft ? x2 : x1;   // 被分解的数（框在它正下方）
-    const baseX  = baseLeft ? x1 : x2;   // 基数
-    // 两个分解框对称分布在被分解数正下方：基数在左/在右互为镜像
-    const spread = 26;
-    const lc = splitX - spread;
-    const rc = splitX + spread;
+    const splitX = baseLeft ? x2 : x1;    // 被分解的数（框在其正下方）
+    const baseX  = baseLeft ? x1 : x2;    // 基数
+    const lc = splitX - spread;           // 左分解框中心
+    const rc = splitX + spread;           // 右分解框中心
+    const boxY = 52;
+    const branchStartY = eqY + 16;        // 倒 V 起点（数字正下方）
 
-    // 两个分解框
-    rect(svg, lc - half, boxY, boxH, boxH);
-    rect(svg, rc - half, boxY, boxH, boxH);
+    // 倒 V 分线：从被分解数到两个方框
+    line(svg, splitX, branchStartY, lc, boxY);
+    line(svg, splitX, branchStartY, rc, boxY);
+    // 两个分解方框
+    rect(svg, lc - half, boxY, boxW, boxH);
+    rect(svg, rc - half, boxY, boxW, boxH);
 
-    // 从被分解的数向下画 V 到两个框
-    line(svg, splitX, eqY + 14, lc, boxY);
-    line(svg, splitX, eqY + 14, rc, boxY);
+    // 基数 ↔ 相邻方框：L 形连线，水平段中点上方标“+”
+    const adjC = baseLeft ? lc : rc;
+    const midY = boxY + boxH + 20;
+    line(svg, adjC, boxY + boxH, adjC, midY);   // 竖下
+    line(svg, adjC, midY, baseX, midY);          // 横到基数
+    line(svg, baseX, midY, baseX, branchStartY); // 竖上到基数
+    const midX = (adjC + baseX) / 2;
+    txt(svg, midX, midY - 9, "+", 16);           // “+”贴在横线上方
 
-    // 基数连到相邻框（带 + 号）
-    const midY = boxY + half;
-    if (baseLeft) {
-      line(svg, baseX, eqY + 14, baseX, midY);
-      line(svg, baseX, midY, lc - half, midY);
-      txt(svg, (baseX + lc - half) / 2, midY - 9, "+", 15);
-    } else {
-      line(svg, baseX, eqY + 14, baseX, midY);
-      line(svg, baseX, midY, rc + half, midY);
-      txt(svg, (baseX + rc + half) / 2, midY - 9, "+", 15);
-    }
-
-    // 底部 “10 + □” 或 “□ + 10”
-    const botY = 128, botTop = botY - half;
-    if (baseLeft) {
-      txt(svg, lc, botY, "10");
-      txt(svg, (lc + rc) / 2, botY, "+");
-      rect(svg, rc - half, botTop, boxH, boxH);
-      line(svg, rc, boxY + boxH, rc, botTop); // 余数框连到底部
-    } else {
-      rect(svg, lc - half, botTop, boxH, boxH);
-      txt(svg, (lc + rc) / 2, botY, "+");
-      txt(svg, rc, botY, "10");
-      line(svg, lc, boxY + boxH, lc, botTop);
-    }
+    // 水平连线中点下方：方框“10”
+    const tenY = midY + 6;
+    rect(svg, midX - half, tenY, boxW, boxH);
+    txt(svg, midX, tenY + half, "10", 16);
 
     return svg;
   }
