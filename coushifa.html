@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>凑十法练习</title>
+<style>
+  @page { size: A4; margin: 10mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; color: #000;
+    font-family: "Microsoft YaHei", "PingFang SC", "Heiti SC", sans-serif; }
+  .page { width: 100%; }
+  h1 { text-align: center; font-size: 24pt; margin: 0 0 5mm; font-weight: 700; letter-spacing: 2px; }
+  .meta { display: flex; justify-content: center; gap: 14mm; margin-bottom: 6mm;
+    font-size: 12pt; }
+  .meta label { display: flex; align-items: baseline; gap: 2mm; }
+  .meta .line { display: inline-block; min-width: 30mm; border-bottom: 1px solid #000; height: 1em; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr);
+    column-gap: 2mm; row-gap: 3mm; }
+  .grid svg { width: 100%; height: auto; display: block; }
+  @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>凑十法</h1>
+  <div class="meta">
+    <label>姓名<span class="line"></span></label>
+    <label>日期<span class="line"></span></label>
+    <label>用时<span class="line"></span></label>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<script>
+(function(){
+  const NS = "http://www.w3.org/2000/svg";
+  const grid = document.getElementById("grid");
+
+  // 题目（与示例同题型：20 以内进位加法）
+  const problems = [
+    [9,6],[7,5],[9,7],[5,8],
+    [8,5],[5,9],[5,7],[7,9],
+    [8,6],[6,6],[7,7],[7,8],
+    [5,6],[6,5],[8,9],[6,7],
+    [9,9],[9,5],[8,7],[8,8],
+    [6,8],[7,6],[6,9],[9,8],
+    [9,9],[9,5],[6,5],[6,8]
+  ];
+
+  function el(name, attrs){
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  function txt(parent, x, y, str, size){
+    const t = el("text", { x:x, y:y, "dominant-baseline":"middle",
+      "text-anchor":"middle", fill:"#000", "font-size": size||20,
+      "font-family":"sans-serif" });
+    t.textContent = str;
+    parent.appendChild(t);
+    return t;
+  }
+  function line(parent, x1, y1, x2, y2){
+    parent.appendChild(el("line", { x1:x1, y1:y1, x2:x2, y2:y2,
+      stroke:"#000", "stroke-width":1.6, "stroke-linecap":"round" }));
+  }
+  function rect(parent, x, y, w, h){
+    parent.appendChild(el("rect", { x:x, y:y, width:w, height:h,
+      fill:"none", stroke:"#000", "stroke-width":1.6 }));
+  }
+
+  function draw(a, b){
+    const svg = el("svg", { viewBox:"0 0 240 180" });
+    const baseLeft = a >= b;          // 较大数作为凑十的“基数”
+    const x1 = 40, xPlus = 70, x2 = 102, xEq = 134, ansX = 164;
+    const eqY = 26, boxY = 52, boxH = 26, half = 13;
+
+    // 顶部算式 a + b = □
+    txt(svg, x1, eqY, a);
+    txt(svg, xPlus, eqY, "+");
+    txt(svg, x2, eqY, b);
+    txt(svg, xEq, eqY, "=");
+    rect(svg, ansX - half, eqY - half, boxH, boxH); // 答案框
+
+    const splitX = baseLeft ? x2 : x1;   // 被分解的数
+    const baseX  = baseLeft ? x1 : x2;   // 基数
+    let lc, rc;                           // 两个分解框的中心 x
+    if (baseLeft) { lc = 76; rc = 128; } else { lc = 54; rc = 106; }
+
+    // 两个分解框
+    rect(svg, lc - half, boxY, boxH, boxH);
+    rect(svg, rc - half, boxY, boxH, boxH);
+
+    // 从被分解的数向下画 V 到两个框
+    line(svg, splitX, eqY + 14, lc, boxY);
+    line(svg, splitX, eqY + 14, rc, boxY);
+
+    // 基数连到相邻框（带 + 号）
+    const midY = boxY + half;
+    if (baseLeft) {
+      line(svg, baseX, eqY + 14, baseX, midY);
+      line(svg, baseX, midY, lc - half, midY);
+      txt(svg, (baseX + lc - half) / 2, midY - 9, "+", 15);
+    } else {
+      line(svg, baseX, eqY + 14, baseX, midY);
+      line(svg, baseX, midY, rc + half, midY);
+      txt(svg, (baseX + rc + half) / 2, midY - 9, "+", 15);
+    }
+
+    // 底部 “10 + □” 或 “□ + 10”
+    const botY = 128, botTop = botY - half;
+    if (baseLeft) {
+      txt(svg, lc, botY, "10");
+      txt(svg, (lc + rc) / 2, botY, "+");
+      rect(svg, rc - half, botTop, boxH, boxH);
+      line(svg, rc, boxY + boxH, rc, botTop); // 余数框连到底部
+    } else {
+      rect(svg, lc - half, botTop, boxH, boxH);
+      txt(svg, (lc + rc) / 2, botY, "+");
+      txt(svg, rc, botY, "10");
+      line(svg, lc, boxY + boxH, lc, botTop);
+    }
+
+    return svg;
+  }
+
+  problems.forEach(function(p){
+    const cell = document.createElement("div");
+    cell.appendChild(draw(p[0], p[1]));
+    grid.appendChild(cell);
+  });
+})();
+</script>
+</body>
+</html>
