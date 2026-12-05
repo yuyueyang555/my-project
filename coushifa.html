@@ -7,15 +7,15 @@
   @page { size: A4; margin: 10mm; }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: #fff; color: #000;
-    font-family: "Microsoft YaHei", "PingFang SC", "Heiti SC", sans-serif; }
+    font-family: "Microsoft YaHei", "PingFang SC", "Heiti SC", "Noto Sans CJK SC", "WenQuanYi Micro Hei", sans-serif; }
   .page { width: 100%; }
-  h1 { text-align: center; font-size: 24pt; margin: 0 0 5mm; font-weight: 700; letter-spacing: 2px; }
-  .meta { display: flex; justify-content: center; gap: 14mm; margin-bottom: 6mm;
+  h1 { text-align: center; font-size: 22pt; margin: 0 0 3mm; font-weight: 700; letter-spacing: 2px; }
+  .meta { display: flex; justify-content: center; gap: 14mm; margin-bottom: 4mm;
     font-size: 12pt; }
   .meta label { display: flex; align-items: baseline; gap: 2mm; }
   .meta .line { display: inline-block; min-width: 30mm; border-bottom: 1px solid #000; height: 1em; }
   .grid { display: grid; grid-template-columns: repeat(4, 1fr);
-    column-gap: 2mm; row-gap: 3mm; }
+    column-gap: 2mm; row-gap: 1.5mm; }
   .grid svg { width: 100%; height: auto; display: block; }
   @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 </style>
@@ -70,7 +70,7 @@
   }
 
   function draw(a, b){
-    const svg = el("svg", { viewBox:"0 0 240 180" });
+    const svg = el("svg", { viewBox:"0 0 240 150" });
     const baseLeft = a >= b;          // 较大数作为凑十的“基数”
     const x1 = 40, xPlus = 70, x2 = 102, xEq = 134, ansX = 164;
     const eqY = 26, boxY = 52, boxH = 26, half = 13;
