@@ -84,8 +84,9 @@
 
     const splitX = baseLeft ? x2 : x1;   // 被分解的数
     const baseX  = baseLeft ? x1 : x2;   // 基数
-    let lc, rc;                           // 两个分解框的中心 x
-    if (baseLeft) { lc = 76; rc = 128; } else { lc = 54; rc = 106; }
+    const spread = 26;                   // 两个分解框对称分布在被分解数下方
+    const lc = splitX - spread;
+    const rc = splitX + spread;
 
     // 两个分解框
     rect(svg, lc - half, boxY, boxH, boxH);
